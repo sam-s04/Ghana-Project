@@ -76,7 +76,7 @@ scatter_plot <- function(df, var_name, bp_var_name){
   
   return(p)
 }
-  
+
 # ============================================================================
 # School
 # ============================================================================
@@ -91,8 +91,6 @@ min_ovr_school <- preprocess(temp_school, "min_ovr")
 min_day_school <- preprocess(temp_school, "min_day")
 min_night_school <- preprocess(temp_school, "min_night")
 
-# get only day 0 cols for eda
-
 eda_school_df <- left_join(mean_ovr_school, mean_day_school, by="site_id") %>%
   left_join(mean_night_school, by="site_id") %>%
   left_join(max_ovr_school, by="site_id") %>%
@@ -103,6 +101,8 @@ eda_school_df <- left_join(mean_ovr_school, mean_day_school, by="site_id") %>%
   left_join(min_night_school, by="site_id")
 
 eda_school_df <- left_join(bp, eda_school_df, by=c("record_id"="site_id"))
+
+# use only day 0 cols for eda
 
 # ----------------------------------------------------------------------------
 # heatmap
@@ -177,8 +177,6 @@ min_ovr_home <- preprocess(temp_home, "min_ovr")
 min_day_home <- preprocess(temp_home, "min_day")
 min_night_home <- preprocess(temp_home, "min_night")
 
-# get only day 0 cols for eda
-
 eda_home_df <- left_join(mean_ovr_home, mean_day_home, by="site_id") %>%
   left_join(mean_night_home, by="site_id") %>%
   left_join(max_ovr_home, by="site_id") %>%
@@ -189,6 +187,8 @@ eda_home_df <- left_join(mean_ovr_home, mean_day_home, by="site_id") %>%
   left_join(min_night_home, by="site_id")
 
 eda_home_df <- left_join(bp, eda_home_df, by=c("record_id"="site_id"))
+
+# use only day 0 cols for eda
 
 # ----------------------------------------------------------------------------
 # heatmap
